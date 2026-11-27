@@ -1,22 +1,19 @@
 package com.example.commerce.returns;
 
 import com.example.commerce.catalog.Category;
-import com.example.commerce.customer.Membership;
 
 public final class PostDeliveryTerms {
 
     public boolean excluded(Category category) {
-        return switch (category) {
-            case PERSONALIZED, PERISHABLE -> true;
-            case STANDARD, ELECTRONICS -> false;
-        };
+        return category == Category.ELECTRONICS;
     }
 
-    public int duration(Membership membership) {
-        return switch (membership) {
-            case BASIC -> 14;
-            case PLUS -> 21;
-            case PREMIUM -> 30;
+    public int duration(Category category) {
+        return switch (category) {
+            case PERSONALIZED -> 3;
+            case STANDARD -> 7;
+            case PERISHABLE -> 1;
+            case ELECTRONICS -> 0;
         };
     }
 }

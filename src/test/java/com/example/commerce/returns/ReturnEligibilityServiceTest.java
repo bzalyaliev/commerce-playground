@@ -13,15 +13,15 @@ class ReturnEligibilityServiceTest {
             new ReturnEligibilityService(new MerchandiseAcceptance(new PostDeliveryTerms()));
 
     @Test
-    void basicMemberCanReturnOnLastDayButNotTheNextDay() {
+    void standardProductCanBeRefundedOnLastDayButNotTheNextDay() {
         var order = Orders.sample(Membership.BASIC, Category.STANDARD, OrderStatus.DELIVERED);
-        assertEquals(ReturnDecision.ELIGIBLE, service.assess(order, order.deliveredOn().plusDays(14)));
-        assertEquals(ReturnDecision.WINDOW_CLOSED, service.assess(order, order.deliveredOn().plusDays(15)));
+        assertEquals(ReturnDecision.ELIGIBLE, service.assess(order, order.deliveredOn().plusDays(7)));
+        assertEquals(ReturnDecision.WINDOW_CLOSED, service.assess(order, order.deliveredOn().plusDays(8)));
     }
 
     @Test
-    void personalizedProductIsExcluded() {
-        var order = Orders.sample(Membership.PREMIUM, Category.PERSONALIZED, OrderStatus.DELIVERED);
+    void electronicsProductIsExcluded() {
+        var order = Orders.sample(Membership.PREMIUM, Category.ELECTRONICS, OrderStatus.DELIVERED);
         assertEquals(ReturnDecision.NON_RETURNABLE, service.assess(order, order.deliveredOn()));
     }
 }

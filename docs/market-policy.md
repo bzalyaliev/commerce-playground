@@ -1,9 +1,7 @@
 # Market policy
 
-Cash refunds and replacement exchanges share the same post-delivery merchandise
-eligibility policy in this market. Personalized and perishable merchandise is
-excluded. The deadline depends on customer membership: 14 calendar days for
-Basic, 21 for Plus and 30 for Premium, inclusive of the last day.
-
-The two workflows have different operational outcomes, but policy changes must
-apply consistently to both.
+Cash refunds and replacement exchanges are distinct policies in this market.
+Cash refunds are restricted by merchandise category, not membership, and have
+short category-specific deadlines. Exchanges use the separate membership-based
+commercial guarantee. Shared date comparison and order status guards are not
+shared commercial policy.

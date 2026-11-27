@@ -15,7 +15,10 @@ public final class MerchandiseAcceptance {
         if (order.lines().stream().anyMatch(line -> terms.excluded(line.product().category()))) {
             return ReturnDecision.NON_RETURNABLE;
         }
-        LocalDate expires = order.deliveredOn().plusDays(terms.duration(order.customer().membership()));
+        int shortestWindow = order.lines().stream()
+                .mapToInt(line -> terms.duration(line.product().category()))
+                .min().orElseThrow();
+        LocalDate expires = order.deliveredOn().plusDays(shortestWindow);
         if (requestedOn.isBefore(order.deliveredOn()) || requestedOn.isAfter(expires)) {
             return ReturnDecision.WINDOW_CLOSED;
         }
